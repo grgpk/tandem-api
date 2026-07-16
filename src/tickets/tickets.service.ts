@@ -1,33 +1,12 @@
 import { Injectable } from '@nestjs/common';
-import { Ticket } from './ticket.model';
+import { PrismaService } from '../prisma/prisma.service';
+import type { tickets as Ticket } from '../../prisma/generated/client';
 
 @Injectable()
 export class TicketsService {
-  private readonly tickets: Ticket[] = [
-    {
-      body: 'sdsfnsdnmw',
-      createdAt: new Date(),
-      id: 'sdiwimw',
-      status: 'open',
-      subject: 'wdwindiw',
-    },
-    {
-      body: 'sdsfnsdnmw',
-      createdAt: new Date(),
-      id: 'sdiwimw',
-      status: 'open',
-      subject: 'wdwindiw',
-    },
-    {
-      body: 'sdsfnsdnmw',
-      createdAt: new Date(),
-      id: 'sdiwimw',
-      status: 'open',
-      subject: 'wdwindiw',
-    },
-  ];
+  constructor(private readonly prismaService: PrismaService) {}
 
-  getTickets() {
-    return this.tickets.concat([]);
+  async getTickets(): Promise<Ticket[]> {
+    return this.prismaService.tickets.findMany();
   }
 }

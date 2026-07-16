@@ -28,6 +28,6 @@ export class TicketsService {
   ];
 
   getTickets() {
-    return this.tickets;
+    return this.tickets.concat([]);
   }
 }

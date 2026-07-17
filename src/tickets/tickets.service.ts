@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import type { tickets as Ticket } from '../../prisma/generated/client';
+import { CreateTicketDto } from './dto/create-ticket.dto';
 
 @Injectable()
 export class TicketsService {
@@ -8,5 +9,9 @@ export class TicketsService {
 
   async getTickets(): Promise<Ticket[]> {
     return this.prismaService.tickets.findMany();
+  }
+
+  async create(dto: CreateTicketDto): Promise<Ticket> {
+    return this.prismaService.tickets.create({ data: dto });
   }
 }

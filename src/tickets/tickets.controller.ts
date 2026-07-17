@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  NotFoundException,
+  Param,
+  ParseUUIDPipe,
+  Post,
+} from '@nestjs/common';
 
 import { TicketsService } from './tickets.service';
 import type { tickets as Ticket } from '../../prisma/generated/client';
@@ -11,6 +19,19 @@ export class TicketsController {
   @Get()
   getTickets(): Promise<Ticket[]> {
     return this.ticketsService.getTickets();
+  }
+
+  @Get(':id')
+  async getTicket(
+    @Param('id', new ParseUUIDPipe()) id: string,
+  ): Promise<Ticket | null> {
+    const ticket = await this.ticketsService.getTicket(id);
+
+    if (ticket) {
+      return ticket;
+    } else {
+      throw new NotFoundException();
+    }
   }
 
   @Post()

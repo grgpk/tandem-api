@@ -11,6 +11,14 @@ export class TicketsService {
     return this.prismaService.tickets.findMany();
   }
 
+  async getTicket(id: string): Promise<Ticket | null> {
+    return this.prismaService.tickets.findUnique({
+      where: {
+        id,
+      },
+    });
+  }
+
   async create(dto: CreateTicketDto): Promise<Ticket> {
     return this.prismaService.tickets.create({ data: dto });
   }
